@@ -31,11 +31,10 @@ from .munkres import Munkres
 try:
     import motmetrics as mm
     mm.lap.default_solver = 'lap'
-except:
+except ImportError:
     print(
         'Warning: Unable to use MOT metric, please install motmetrics, for example: `pip install motmetrics`, see https://github.com/longcw/py-motmetrics'
     )
-    pass
 
 from ppdet.utils.logger import setup_logger
 logger = setup_logger(__name__)
@@ -572,7 +571,7 @@ class KITTIEvaluation(object):
                         return False
                     id_frame_cache.append(id_frame)
                     f_data[t_data.frame].append(copy.copy(t_data))
-                except:
+                except Exception:
                     print(len(f_data), idx)
                     raise
 
@@ -1219,8 +1218,9 @@ class KITTIMOTMetric(Metric):
                 return
             logger.info("Loading Results - Success")
             logger.info("Evaluate Object Class: %s" % c.upper())
-        except:
-            logger.info("Caught exception while loading result data.")
+        except Exception as exc:
+            logger.error("Caught exception while loading result data: %s", exc)
+            raise
         if not e.loadGroundtruth():
             raise ValueError("Ground truth not found.")
         logger.info("Loading Groundtruth - Success")

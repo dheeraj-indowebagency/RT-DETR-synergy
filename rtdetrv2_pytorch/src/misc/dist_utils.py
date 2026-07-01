@@ -49,7 +49,7 @@ def setup_distributed(print_rank: int=0, print_method: str='builtin', seed: int=
         enabled_dist = True
         print('Initialized distributed mode...')
 
-    except:
+    except Exception:
         enabled_dist = False
         print('Not init distributed mode.')
 

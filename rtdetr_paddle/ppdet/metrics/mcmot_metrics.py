@@ -31,11 +31,10 @@ try:
     from motmetrics.math_util import quiet_divide
     metrics = mm.metrics.motchallenge_metrics
     mh = mm.metrics.create()
-except:
+except ImportError:
     print(
         'Warning: Unable to use MCMOT metric, please install motmetrics, for example: `pip install motmetrics`, see https://github.com/longcw/py-motmetrics'
     )
-    pass
 from ppdet.utils.logger import setup_logger
 logger = setup_logger(__name__)
 

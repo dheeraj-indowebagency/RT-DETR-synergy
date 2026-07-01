@@ -127,7 +127,7 @@ class Decode(BaseOperator):
             if 'keep_ori_im' in sample and sample['keep_ori_im']:
                 sample['ori_image'] = im
             im = cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
-        except:
+        except Exception:
             im = sample['image']
 
         sample['image'] = im

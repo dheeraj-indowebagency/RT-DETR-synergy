@@ -19,7 +19,7 @@ from paddle import ParamAttr
 from paddle.regularizer import L2Decay
 try:
     import paddle._legacy_C_ops as C_ops
-except:
+except ImportError:
     import paddle._C_ops as C_ops
 
 from paddle import in_dynamic_mode

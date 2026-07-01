@@ -47,7 +47,7 @@ def check_mlu(use_mlu):
             logger.error(err)
             sys.exit(1)
     except Exception as e:
-        pass
+        logger.warning("Failed to check MLU availability: %s", e)
 
 
 def check_npu(use_npu):
@@ -67,7 +67,7 @@ def check_npu(use_npu):
             logger.error(err)
             sys.exit(1)
     except Exception as e:
-        pass
+        logger.warning("Failed to check NPU availability: %s", e)
 
 
 def check_xpu(use_xpu):
@@ -86,7 +86,7 @@ def check_xpu(use_xpu):
             logger.error(err)
             sys.exit(1)
     except Exception as e:
-        pass
+        logger.warning("Failed to check XPU availability: %s", e)
 
 
 def check_gpu(use_gpu):
@@ -105,7 +105,7 @@ def check_gpu(use_gpu):
             logger.error(err)
             sys.exit(1)
     except Exception as e:
-        pass
+        logger.warning("Failed to check GPU availability: %s", e)
 
 
 def check_version(version='2.2'):
@@ -148,7 +148,7 @@ def check_config(cfg):
                 logger.error(err.format(var))
                 sys.exit(1)
     except Exception as e:
-        pass
+        logger.warning("Failed to validate config: %s", e)
 
     if 'log_iter' not in cfg:
         cfg.log_iter = 20

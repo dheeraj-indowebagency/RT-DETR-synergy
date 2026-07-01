@@ -31,7 +31,7 @@ ms_deform_attn_core_paddle = deformable_attention_core_func
 
 try:
     gpu_index = int(sys.argv[1])
-except:
+except (IndexError, ValueError):
     gpu_index = 0
 print(f'Use gpu {gpu_index} to test...')
 paddle.set_device(f'gpu:{gpu_index}')

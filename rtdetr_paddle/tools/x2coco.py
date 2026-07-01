@@ -20,6 +20,7 @@ import json
 import os
 import os.path as osp
 import shutil
+import sys
 import xml.etree.ElementTree as ET
 
 import numpy as np
@@ -417,12 +418,10 @@ def main():
         type=str,
         default=None)
     args = parser.parse_args()
-    try:
-        assert args.dataset_type in ['voc', 'labelme', 'cityscape', 'widerface']
-    except AssertionError as e:
+    if args.dataset_type not in ['voc', 'labelme', 'cityscape', 'widerface']:
         print(
             'Now only support the voc, cityscape dataset and labelme dataset!!')
-        os._exit(0)
+        sys.exit(1)
 
     if args.dataset_type == 'voc':
         assert args.voc_anno_dir and args.voc_anno_list and args.voc_label_list
@@ -437,24 +436,18 @@ def main():
         assert args.widerface_root_dir
         widerface_to_cocojson(args.widerface_root_dir)
     else:
-        try:
-            assert os.path.exists(args.json_input_dir)
-        except AssertionError as e:
+        if not os.path.exists(args.json_input_dir):
             print('The json folder does not exist!')
-            os._exit(0)
-        try:
-            assert os.path.exists(args.image_input_dir)
-        except AssertionError as e:
+            sys.exit(1)
+        if not os.path.exists(args.image_input_dir):
             print('The image folder does not exist!')
-            os._exit(0)
-        try:
-            assert abs(args.train_proportion + args.val_proportion \
-                    + args.test_proportion - 1.0) < 1e-5
-        except AssertionError as e:
+            sys.exit(1)
+        if not abs(args.train_proportion + args.val_proportion \
+                + args.test_proportion - 1.0) < 1e-5:
             print(
-                'The sum of pqoportion of training, validation and test datase must be 1!'
+                'The sum of proportion of training, validation and test dataset must be 1!'
             )
-            os._exit(0)
+            sys.exit(1)
 
         # Allocate the dataset.
         total_num = len(glob.glob(osp.join(args.json_input_dir, '*.json')))

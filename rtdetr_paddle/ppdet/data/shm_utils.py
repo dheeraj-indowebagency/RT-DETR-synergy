@@ -47,7 +47,7 @@ def _parse_size_in_M(size_str):
 def _get_shared_memory_size_in_M():
     try:
         df_infos = os.popen(SHM_QUERY_CMD).readlines()
-    except:
+    except OSError:
         return None
     else:
         shm_infos = []

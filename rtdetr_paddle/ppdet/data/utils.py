@@ -17,7 +17,7 @@ import numpy as np
 
 try:
     from collections.abc import Sequence, Mapping
-except:
+except ImportError:
     from collections import Sequence, Mapping
 
 
