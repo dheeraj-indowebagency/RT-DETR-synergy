@@ -66,7 +66,7 @@ class MSDeformableAttention(nn.Layer):
         try:
             # use cuda op
             from deformable_detr_ops import ms_deformable_attn
-        except:
+        except ImportError:
             # use paddle func
             from .utils import deformable_attention_core_func as ms_deformable_attn
         self.ms_deformable_attn_core = ms_deformable_attn

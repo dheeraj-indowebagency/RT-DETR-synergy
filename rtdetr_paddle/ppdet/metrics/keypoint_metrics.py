@@ -105,7 +105,7 @@ class KeyPointTopDownCOCOEval(object):
             logger.info(f'The keypoint result is saved to {self.res_file}.')
         try:
             json.load(open(self.res_file))
-        except Exception:
+        except (json.JSONDecodeError, ValueError):
             content = []
             with open(self.res_file, 'r') as f:
                 for line in f:

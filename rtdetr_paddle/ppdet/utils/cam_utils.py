@@ -130,8 +130,7 @@ class BBoxCAM:
         # cam image output_dir
         try:
             os.makedirs(FLAGS.cam_out)
-        except:
-            print('Path already exists.')
+        except OSError:
             pass
 
     def build_trainer(self, cfg):
@@ -179,12 +178,12 @@ class BBoxCAM:
             # self.trainer.target_layer_name._layer_name_for_hook = self.target_layer_name
             exec('self.trainer.'+self.target_layer_name+'.register_forward_post_hook(hook)')
             # self.trainer.target_layer_name.register_forward_post_hook(hook)
-        except:
-            print("Error! "
-                  "The target_layer_name--"+self.target_layer_name+" is not in model! "
-                  "Please check the spelling and "
-                  "the network's architecture!")
-            sys.exit()
+        except Exception as e:
+            raise RuntimeError(
+                "The target_layer_name--"+self.target_layer_name+" is not in model! "
+                "Please check the spelling and "
+                "the network's architecture!"
+            ) from e
 
     def get_bboxes(self):
         # get inference images

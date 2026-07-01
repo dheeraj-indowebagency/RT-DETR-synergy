@@ -17,6 +17,7 @@ from __future__ import division
 from __future__ import print_function
 
 import os
+import sys
 import yaml
 from collections import OrderedDict
 
@@ -307,7 +308,7 @@ def _dump_infer_config(config, path, image_shape, model):
             'Architecture: {} is not supported for exporting model now.\n'.
             format(infer_arch) +
             'Please set TRT_MIN_SUBGRAPH in ppdet/engine/export_utils.py')
-        os._exit(0)
+        sys.exit(1)
     if 'mask_head' in config[config['architecture']] and config[config[
             'architecture']]['mask_head']:
         infer_cfg['mask'] = True

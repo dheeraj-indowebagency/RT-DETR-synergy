@@ -279,7 +279,7 @@ def bbox_vote(det):
             if det.shape[0] == 0:
                 try:
                     dets = np.row_stack((dets, det_accu))
-                except:
+                except NameError:
                     dets = det_accu
             continue
         det_accu[:, 0:4] = det_accu[:, 0:4] * np.tile(det_accu[:, -1:], (1, 4))
@@ -290,7 +290,7 @@ def bbox_vote(det):
         det_accu_sum[:, 4] = max_score
         try:
             dets = np.row_stack((dets, det_accu_sum))
-        except:
+        except NameError:
             dets = det_accu_sum
     dets = dets[0:750, :]
     keep_index = np.where(dets[:, 4] >= 0.01)[0]

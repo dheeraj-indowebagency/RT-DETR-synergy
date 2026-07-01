@@ -44,7 +44,7 @@ def init_distributed():
 
         return True 
 
-    except:
+    except Exception:
         print('Not init distributed mode.')
         return False 
 
