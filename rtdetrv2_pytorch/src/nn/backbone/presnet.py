@@ -6,7 +6,7 @@ import torch.nn.functional as F
 
 from collections import OrderedDict
 
-from .common import get_activation, FrozenBatchNorm2d
+from .common import get_activation, FrozenBatchNorm2d, ConvNormLayer
 
 from ...core import register
 
@@ -29,23 +29,6 @@ donwload_url = {
     50: 'https://github.com/lyuwenyu/storage/releases/download/v0.1/ResNet50_vd_ssld_v2_pretrained_from_paddle.pth',
     101: 'https://github.com/lyuwenyu/storage/releases/download/v0.1/ResNet101_vd_ssld_pretrained_from_paddle.pth',
 }
-
-
-class ConvNormLayer(nn.Module):
-    def __init__(self, ch_in, ch_out, kernel_size, stride, padding=None, bias=False, act=None):
-        super().__init__()
-        self.conv = nn.Conv2d(
-            ch_in, 
-            ch_out, 
-            kernel_size, 
-            stride, 
-            padding=(kernel_size-1)//2 if padding is None else padding, 
-            bias=bias)
-        self.norm = nn.BatchNorm2d(ch_out)
-        self.act = get_activation(act) 
-
-    def forward(self, x):
-        return self.act(self.norm(self.conv(x)))
 
 
 class BasicBlock(nn.Module):
