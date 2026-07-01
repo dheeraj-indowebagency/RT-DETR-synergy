@@ -153,7 +153,10 @@ class BertFeedForward(nn.Layer):
                  output_attentions=False):
         super(BertFeedForward, self).__init__()
         self.fc1 = nn.Linear(hidden_size, intermediate_size)
-        self.act_fn = eval(act_fn)
+        _act_fns = {'ReLU': ReLU, 'Swish': Swish, 'GELU': GELU}
+        if act_fn not in _act_fns:
+            raise ValueError(f'Unsupported activation: {act_fn}')
+        self.act_fn = _act_fns[act_fn]()
         self.fc2 = nn.Linear(intermediate_size, hidden_size)
         self.layernorm = nn.LayerNorm(hidden_size, epsilon=1e-8)
         self.dropout = nn.Dropout(fc_dropout_prob)

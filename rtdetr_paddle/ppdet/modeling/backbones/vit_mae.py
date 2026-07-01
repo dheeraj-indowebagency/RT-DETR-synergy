@@ -46,7 +46,10 @@ class Mlp(nn.Layer):
             hidden_features,
             weight_attr=ParamAttr(learning_rate=lr_factor),
             bias_attr=ParamAttr(learning_rate=lr_factor))
-        self.act = eval(act_layer)()
+        _act_layers = {'nn.GELU': nn.GELU, 'nn.ReLU': nn.ReLU}
+        if act_layer not in _act_layers:
+            raise ValueError(f'Unsupported act_layer: {act_layer}')
+        self.act = _act_layers[act_layer]()
         self.fc2 = nn.Linear(
             hidden_features,
             out_features,
@@ -231,7 +234,11 @@ class Block(nn.Layer):
         super().__init__()
         self.window_size = window_size
 
-        self.norm1 = eval(norm_layer)(dim,
+        _norm_layers = {'nn.LayerNorm': nn.LayerNorm}
+        if norm_layer not in _norm_layers:
+            raise ValueError(f'Unsupported norm_layer: {norm_layer}')
+        _norm_cls = _norm_layers[norm_layer]
+        self.norm1 = _norm_cls(dim,
                                       weight_attr=ParamAttr(
                                           learning_rate=lr_factor,
                                           regularizer=L2Decay(0.0)),
@@ -254,7 +261,7 @@ class Block(nn.Layer):
             lr_factor=lr_factor)
 
         self.drop_path = DropPath(drop_path) if drop_path > 0. else Identity()
-        self.norm2 = eval(norm_layer)(dim,
+        self.norm2 = _norm_cls(dim,
                                       weight_attr=ParamAttr(
                                           learning_rate=lr_factor,
                                           regularizer=L2Decay(0.0)),

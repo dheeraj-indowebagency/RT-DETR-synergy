@@ -1,6 +1,8 @@
+import functools
 import numpy as np
 import cv2
 import os
+import re
 import sys
 import glob
 from ppdet.utils.logger import setup_logger
@@ -175,11 +177,13 @@ class BBoxCAM:
             self.target_feats[layer._layer_name_for_hook] = output
 
         try:
-            exec('self.trainer.'+self.target_layer_name+'._layer_name_for_hook = self.target_layer_name')
-            # self.trainer.target_layer_name._layer_name_for_hook = self.target_layer_name
-            exec('self.trainer.'+self.target_layer_name+'.register_forward_post_hook(hook)')
-            # self.trainer.target_layer_name.register_forward_post_hook(hook)
-        except:
+            if not re.match(r'^[A-Za-z_][A-Za-z0-9_.]*$', self.target_layer_name):
+                raise ValueError(f'Invalid target_layer_name: {self.target_layer_name}')
+            parts = self.target_layer_name.split('.')
+            target_layer = functools.reduce(getattr, parts, self.trainer)
+            target_layer._layer_name_for_hook = self.target_layer_name
+            target_layer.register_forward_post_hook(hook)
+        except (AttributeError, ValueError):
             print("Error! "
                   "The target_layer_name--"+self.target_layer_name+" is not in model! "
                   "Please check the spelling and "

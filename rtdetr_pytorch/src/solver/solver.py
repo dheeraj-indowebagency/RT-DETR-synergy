@@ -136,7 +136,7 @@ class BaseSolver(object):
         '''load resume
         '''
         # for cuda:0 memory
-        state = torch.load(path, map_location='cpu')
+        state = torch.load(path, map_location='cpu', weights_only=True)
         self.load_state_dict(state)
 
     def load_tuning_state(self, path,):
@@ -145,7 +145,7 @@ class BaseSolver(object):
         if 'http' in path:
             state = torch.hub.load_state_dict_from_url(path, map_location='cpu')
         else:
-            state = torch.load(path, map_location='cpu')
+            state = torch.load(path, map_location='cpu', weights_only=True)
 
         module = dist.de_parallel(self.model)
         
