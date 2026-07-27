@@ -186,10 +186,12 @@ class HG_Block(nn.Module):
         self.identity = identity
 
         self.layers = nn.ModuleList()
+        _block_types = {"LightConvBNAct": LightConvBNAct, "ConvBNAct": ConvBNAct}
         block_type = "LightConvBNAct" if light_block else "ConvBNAct"
+        block_cls = _block_types[block_type]
         for i in range(layer_num):
             self.layers.append(
-                eval(block_type)(in_channels=in_channels
+                block_cls(in_channels=in_channels
                                  if i == 0 else mid_channels,
                                  out_channels=mid_channels,
                                  stride=1,
@@ -376,7 +378,7 @@ class HGNetv2(nn.Module):
             if isinstance(pretrained, bool) or 'http' in pretrained:
                 state = torch.hub.load_state_dict_from_url(download_url, map_location='cpu')
             else:
-                state = torch.load(pretrained, map_location='cpu')
+                state = torch.load(pretrained, map_location='cpu', weights_only=True)
             self.load_state_dict(state)
             print(f'Load HGNetv2_{name} state_dict')
         

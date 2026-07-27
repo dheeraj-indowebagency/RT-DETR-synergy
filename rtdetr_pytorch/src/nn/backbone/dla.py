@@ -386,7 +386,7 @@ class DLA(nn.Module):
     def load_pretrained_model(self, data='imagenet', name='dla34', hash='ba72cf86'):
         # fc = self.fc
         if name.endswith('.pth'):
-            model_weights = torch.load(data + name)
+            model_weights = torch.load(data + name, weights_only=True)
         else:
             model_url = get_model_url(data, name, hash)
             model_weights = model_zoo.load_url(model_url)
@@ -415,7 +415,10 @@ class DLANet(nn.Module):
         self.cfg = cfg
         self.in_channels = in_channels
 
-        self.model = eval(dla)(
+        _dla_registry = {'dla34': dla34}
+        if dla not in _dla_registry:
+            raise ValueError(f'Unknown DLA variant: {dla}')
+        self.model = _dla_registry[dla](
             pretrained=pretrained, levels=levels, in_channels=in_channels
         )
         self.return_index = return_index

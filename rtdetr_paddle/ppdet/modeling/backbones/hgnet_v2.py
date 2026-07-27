@@ -206,10 +206,12 @@ class HG_Block(nn.Layer):
         self.identity = identity
 
         self.layers = nn.LayerList()
+        _block_types = {"LightConvBNAct": LightConvBNAct, "ConvBNAct": ConvBNAct}
         block_type = "LightConvBNAct" if light_block else "ConvBNAct"
+        block_cls = _block_types[block_type]
         for i in range(layer_num):
             self.layers.append(
-                eval(block_type)(in_channels=in_channels
+                block_cls(in_channels=in_channels
                                  if i == 0 else mid_channels,
                                  out_channels=mid_channels,
                                  stride=1,

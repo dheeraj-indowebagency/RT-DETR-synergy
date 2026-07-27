@@ -26,7 +26,7 @@ def load_config(file_path, cfg=dict()):
     assert ext in ['.yml', '.yaml'], "only support yaml files"
 
     with open(file_path) as f:
-        file_cfg = yaml.load(f, Loader=yaml.Loader)
+        file_cfg = yaml.safe_load(f)
         if file_cfg is None:
             return {}
 
@@ -83,7 +83,7 @@ def parse_cli(nargs: List[str]) -> Dict:
     for s in nargs:
         s = s.strip()
         k, v = s.split('=', 1)
-        d = dictify(k, yaml.load(v, Loader=yaml.Loader))
+        d = dictify(k, yaml.safe_load(v))
         cfg = merge_dict(cfg, d)
 
     return cfg

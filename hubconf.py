@@ -21,7 +21,7 @@ dependencies = ['torch', 'torchvision',]
 def _load_checkpoint(path: str, map_location='cpu'):
     scheme = urlparse(str(path)).scheme
     if not scheme:
-        state = torch.load(path, map_location=map_location)
+        state = torch.load(path, map_location=map_location, weights_only=True)
     else:
         state = torch.hub.load_state_dict_from_url(path, map_location=map_location)
     return state

@@ -13,9 +13,10 @@
 # limitations under the License.
 
 import os
+import subprocess
 
 SIZE_UNIT = ['K', 'M', 'G', 'T']
-SHM_QUERY_CMD = 'df -h'
+SHM_QUERY_CMD = ['df', '-h']
 SHM_KEY = 'shm'
 SHM_DEFAULT_MOUNT = '/dev/shm'
 
@@ -46,8 +47,9 @@ def _parse_size_in_M(size_str):
 
 def _get_shared_memory_size_in_M():
     try:
-        df_infos = os.popen(SHM_QUERY_CMD).readlines()
-    except:
+        result = subprocess.run(SHM_QUERY_CMD, capture_output=True, text=True, check=False)
+        df_infos = result.stdout.splitlines(keepends=True)
+    except Exception:
         return None
     else:
         shm_infos = []
